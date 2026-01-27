@@ -10,36 +10,37 @@ use Laravel\Sanctum\HasApiTokens;
 
 class User extends Authenticatable
 {
+    // Traits usados pelo modelo User
     use HasApiTokens, HasFactory, Notifiable;
 
     /**
-     * The attributes that are mass assignable.
+     * Atributos que podem ser preenchidos em massa (mass assignment)
      *
      * @var array<int, string>
      */
     protected $fillable = [
-        'name',
-        'email',
-        'password',
+        'name',     // Nome do utilizador
+        'email',    // Email do utilizador
+        'password', // Password (armazenada de forma cifrada)
     ];
 
     /**
-     * The attributes that should be hidden for serialization.
+     * Atributos que devem ser ocultados quando o modelo é serializado (ex: JSON)
      *
      * @var array<int, string>
      */
     protected $hidden = [
-        'password',
-        'remember_token',
+        'password',       // Não expõe a password
+        'remember_token', // Não expõe o token de sessão
     ];
 
     /**
-     * The attributes that should be cast.
+     * Conversão automática de tipos de dados (casts)
      *
      * @var array<string, string>
      */
     protected $casts = [
-        'email_verified_at' => 'datetime',
-        'password' => 'hashed',
+        'email_verified_at' => 'datetime', // Converte para data/hora
+        'password' => 'hashed',            // Garante que a password é guardada como hash
     ];
 }

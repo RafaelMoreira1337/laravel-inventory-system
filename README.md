@@ -1,66 +1,194 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# 📦 Sistema de Inventário — Laravel
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Sistema de gestão de inventário desenvolvido em Laravel 10 como projeto de prática e portfólio.
 
-## About Laravel
+O objetivo é permitir o controlo de produtos, categorias e movimentos de stock, com autenticação de utilizadores e histórico completo das operações.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+---
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## 🚀 Tecnologias
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- PHP 8  
+- Laravel 10  
+- MySQL  
+- Bootstrap 5  
+- JavaScript / jQuery  
+- Vite  
+- Git  
 
-## Learning Laravel
+---
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## 🧠 Lógica do Sistema
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+O stock não é alterado diretamente pelo utilizador.  
+É sempre atualizado através de movimentos de stock:
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+- in → entrada de stock  
+- out → saída de stock  
+- adjust → ajuste manual  
 
-## Laravel Sponsors
+Cada movimento:
+- atualiza o stock do produto  
+- fica registado no histórico  
+- fica associado ao utilizador que o realizou  
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+Isto garante:
+- rastreabilidade  
+- histórico completo  
+- consistência dos dados  
 
-### Premium Partners
+---
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[WebReinvent](https://webreinvent.com/)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Jump24](https://jump24.co.uk)**
-- **[Redberry](https://redberry.international/laravel/)**
-- **[Active Logic](https://activelogic.com)**
-- **[byte5](https://byte5.de)**
-- **[OP.GG](https://op.gg)**
+## 🏗 Arquitetura
 
-## Contributing
+O projeto segue o padrão MVC (Model–View–Controller):
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+- Models: Product, Category, StockMovement, User  
+- Controllers: lógica de negócio e validação  
+- Views (Blade): interface  
+- Migrations: estrutura da base de dados  
 
-## Code of Conduct
+Utiliza:
+- Eloquent ORM  
+- Validação de formulários  
+- Transações (DB::transaction) para garantir integridade do stock  
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+---
 
-## Security Vulnerabilities
+## ✨ Funcionalidades
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+- Autenticação (Login e Registo)  
+- Gestão de categorias (CRUD)  
+- Gestão de produtos (CRUD)  
+- Registo de movimentos de stock:
+  - Entrada  
+  - Saída (com validação de stock disponível)  
+  - Ajuste  
+- Associação de cada movimento ao utilizador  
+- Dashboard com:
+  - Total de produtos  
+  - Total de categorias  
+  - Stock total  
+  - Produtos com stock baixo  
+  - Valor estimado do inventário  
+  - Movimentos recentes  
+- Histórico de movimentos por produto  
+- API REST protegida com Laravel Sanctum  
 
-## License
+---
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+## 🗄 Estrutura simples da Base de Dados
+
+### products
+- id  
+- category_id  
+- sku  
+- name  
+- description  
+- stock  
+- price  
+
+### categories
+- id  
+- name  
+
+### stock_movements
+- id  
+- product_id  
+- user_id  
+- type (in | out | adjust)  
+- quantity  
+- reason  
+
+### users
+- id  
+- name  
+- email  
+- password  
+
+
+---
+
+## 🛠️ Instalação
+
+    git clone https://github.com/RafaelMoreira1337/laravel-inventory-system.git
+    cd laravel-inventory-system
+    composer install
+    npm install
+    cp .env.example .env
+    php artisan key:generate
+
+Configurar o ficheiro .env:
+
+    DB_DATABASE=
+    DB_USERNAME=
+    DB_PASSWORD=
+
+Depois:
+
+    php artisan migrate
+    npm run dev
+    php artisan serve
+
+Abrir no browser:
+
+    http://127.0.0.1:8000
+
+---
+
+## 🔐 Autenticação
+
+O sistema possui:
+- Registo de utilizadores  
+- Login com sessões web  
+- API protegida por token (Sanctum)  
+
+Cada movimento de stock é associado ao utilizador autenticado.
+
+---
+
+## 🔌 API (resumo)
+
+    POST   /api/login
+    GET    /api/products
+    GET    /api/products/{id}
+    POST   /api/stock-movements
+
+Autenticação via:
+
+    Authorization: Bearer {token}
+
+---
+
+## 📸 Algumas Screenshots
+
+### Login
+![Login](screenshots/login.png)
+
+### HomePage
+![Home](screenshots/homepage.png)
+
+### ProdutosPage
+![Produtos](screenshots/productspage.png)
+
+### CategoriesPage
+![Categories](screenshots/categoriespage.png)
+
+### Registar Movimento
+![Movimento](screenshots/registarmovimento.png)
+
+### Movimentos Histórico
+![HistoricoMovimentos](screenshots/historicomovimentos.png)
+
+---
+
+## 👨‍💻 Autor
+
+Rafael Moreira  
+
+Licenciado em Engenharia Informática  
+Projeto desenvolvido para portfólio.
+
+---
+
+

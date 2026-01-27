@@ -9,6 +9,15 @@ use Illuminate\Support\Facades\DB;
 
 class StockMovementController extends Controller
 {
+    public function index()
+    {
+        $movements = StockMovement::with('product')
+            ->latest()
+            ->get();
+
+        return view('stock.index', compact('movements'));
+    }
+
     public function create()
     {
         $products = Product::all();
@@ -54,7 +63,8 @@ class StockMovementController extends Controller
                 ->withErrors(['quantity' => $e->getMessage()]);
         }
 
-        return redirect()->route('products.index')
+        // (opcional) podes redirecionar para a lista de movimentos
+        return redirect()->route('stock-movements.index')
             ->with('success', 'Movimento de stock registado!');
     }
 }

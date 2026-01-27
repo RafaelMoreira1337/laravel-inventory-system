@@ -11,5 +11,7 @@ Route::get('/', function () {
 
 Route::resource('categories', CategoryController::class);
 Route::resource('products', ProductController::class);
-Route::resource('stock-movements', StockMovementController::class)->only(['create', 'store']);
+Route::resource('stock-movements', StockMovementController::class)
+    ->only(['index', 'create', 'store']);
+
 

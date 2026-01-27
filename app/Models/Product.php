@@ -18,6 +18,13 @@ class Product extends Model
         'price'
     ];
 
+
+    public function stockMovements()
+{
+    return $this->hasMany(StockMovement::class);
+}
+
+
     public function category()
     {
         return $this->belongsTo(Category::class);

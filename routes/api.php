@@ -1,19 +1,22 @@
 <?php
 
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Api\AuthController;
+use App\Http\Controllers\Api\ProductApiController;
+use App\Http\Controllers\Api\StockMovementApiController;
 
-/*
-|--------------------------------------------------------------------------
-| API Routes
-|--------------------------------------------------------------------------
-|
-| Here is where you can register API routes for your application. These
-| routes are loaded by the RouteServiceProvider and all of them will
-| be assigned to the "api" middleware group. Make something great!
-|
-*/
+// Login com rate limit (5 tentativas por minuto)
+Route::post('/login', [AuthController::class, 'login'])
+    ->middleware('throttle:5,1');
 
-Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
-    return $request->user();
+Route::middleware('auth:sanctum')->group(function () {
+    // Produtos
+    Route::get('/products', [ProductApiController::class, 'index']);
+    Route::get('/products/{product}', [ProductApiController::class, 'show']);
+
+    // Movimentos de stock
+    Route::post('/stock-movements', [StockMovementApiController::class, 'store']);
+
+    // Logout
+    Route::post('/logout', [AuthController::class, 'logout']);
 });

@@ -7,6 +7,8 @@ use App\Http\Controllers\StockMovementController;
 use App\Http\Controllers\WebAuthController;
 use App\Http\Controllers\DashboardController;
 
+// TESTE PARA O GITHUB COM OS 2 PCS DE CASA
+
 // Home (pode ficar pública ou proteger também)
 Route::get('/', [DashboardController::class, 'index'])->name('home');
 
